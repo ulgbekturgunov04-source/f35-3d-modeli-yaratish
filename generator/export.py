@@ -1,6 +1,11 @@
 from parts import *
 import trimesh,base64,os,sys,json
-from paths import PROJECT as OUT,HERE; DZ=-5.9
+from paths import PROJECT,OUT_DIR,HERE
+import shutil
+OUT=PROJECT
+if GEAR:       # same model with the longer gear-bay seams, kept out of ../project: only the Blender file uses it
+    OUT=os.path.join(OUT_DIR,"project-gear"); shutil.rmtree(OUT,ignore_errors=True); shutil.copytree(PROJECT,OUT,ignore=shutil.ignore_patterns("*.mesh.txt"))
+DZ=-5.9
 def stl(name,s,tol=0.0):
     if tol: s=s.simplify(tol)
     s=s.translate((0,0,DZ)); me=s.to_mesh(); t=trimesh.Trimesh(np.asarray(me.vert_properties[:,:3],np.float32),me.tri_verts,process=True)

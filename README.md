@@ -26,23 +26,40 @@ base64 -d project/body.stl.txt > body.stl
 
 ## Blender
 
-![Blender'da olingan kadr](images/blender.png)
+![Uchish yo'lagida, shassi tushirilgan](images/blender-runway.png)
 
-`blender/f35b.blend` Blender 4.5 LTS da yaratilgan, 4.2 da ham ochildi (yangiroq faylligi haqida ogohlantiradi). Boshqa dasturlar uchun `blender/f35b.glb` bor.
+![Havoda, shassi va ventilyator lyuki ochiq](images/blender-gear.png)
 
-- O'lchami haqiqiy: 1 birlik = 1 metr, uzunligi 15,6 m, burni -Y tomonda.
-- Lyukni ochish: `F35B_Control` ni tanlang, Object Properties > Custom Properties ichida `fan_door_deg` ni o'zgartiring (0 yopiq, 68 ochiq).
-- Tayyor kadr: 240 kadr, 24 fps. Kamera samolyot atrofida bir marta aylanadi, lyuk ochilib yopiladi.
-- Kameralar: `Cam_Turntable`, `Cam_Closeup`, `Cam_Below`, `Cam_Rear`.
-- Fon: `Sky above clouds` yoki `Studio grey`.
-- Taglik `Stand (hidden)` kolleksiyasida yashirilgan.
-- UV yoyilmasi yo'q, materiallar protsedurali.
+`blender/f35b.blend` Blender 4.5 LTS da yaratilgan, 4.2 da ham ochiladi (yangiroq faylligi haqida ogohlantiradi). Boshqa dasturlar uchun `f35b.glb` (shassi yig'ilgan) va `f35b_gear_down.glb` (shassi tushirilgan) bor.
 
-Fayl Cycles bilan tekshirilgan, EEVEE sinalmagan. Qayta yaratish uchun 3D Builds buyrug'ining `--built` eksporti va `bpy` 4.5 kerak:
+O'lchami haqiqiy: 1 birlik = 1 metr, uzunligi 15,6 m, burni -Y tomonda. Faylda ikkita sahna bor, ular oynaning yuqori o'ng burchagida tanlanadi:
+
+- `Runway`: samolyot uchish yo'lagida, shassisi tushirilgan. Kameralar: `Cam_Runway`, `Cam_Gear`.
+- `Flight`: bulutlar ustida, lyuk va shassi ochilib yopiladi. Kameralar: `Cam_Turntable`, `Cam_Closeup`, `Cam_Below`, `Cam_Rear`.
+
+Boshqarish uchun `F35B_Control` ni (`Runway` da `RW_F35B_Control`) tanlab, Object Properties > Custom Properties ni oching:
+
+| Sozlama | Vazifasi |
+|---|---|
+| `gear_down` | Shassi: 0 yig'ilgan, 1 tushirilgan. Eshiklari o'zi ochilib yopiladi |
+| `fan_door_deg` | Ventilyator lyuki: 0 yopiq, 68 ochiq |
+| `wheel_turn_deg` | G'ildiraklarni aylantiradi |
+
+`Flight` da dastlabki ikkitasi animatsiyaga ulangan. Qo'lda o'zgartirish uchun sozlama ustida o'ng tugmani bosib, Clear Keyframes ni tanlang. Har bir sahna 240 kadr, 24 fps.
+
+G'ildiraklar oralig'i e'lon qilingan F-35A o'lchamiga mos (bazasi 6,0 m, izi 4,3 m). G'ildirak o'lchami, oyoqlar va eshiklar fotolardan chamalangan, yig'ilish harakati soddalashtirilgan. UV yoyilmasi yo'q. Fayl Cycles bilan tekshirilgan, EEVEE sinalmagan.
+
+Qayta yaratish uchun 3D Builds buyrug'ining `--built` eksporti, `bpy` 4.5 va `manifold3d` kerak:
+
+```bash
+F35_GEAR=1 python generator/export.py
+```
 
 ```bash
 python blender/make_blend.py built.json blender
 ```
+
+Birinchi buyruq shassi bo'linmalarining choklari bor nusxani `out/project-gear/` ga yozadi, `built.json` o'sha papkadan eksport qilinadi.
 
 ## Modelni qayta yaratish
 
@@ -63,5 +80,5 @@ Tezkor rasm olish uchun `viewer/` ichida `npm install` ni ishga tushiring, Playw
 - Asosiy konturlar suratlardan o'lchangan, ular orasidagi korpus kesimlari taxminiy.
 - Choklar naqshi soddalashtirilgan, haqiqiysining aynan nusxasi emas.
 - Lyukning 68° burchagi fotodan ko'z bilan chamalangan.
-- Shassi yo'q, model parvoz holatida.
+- Stol maketida (`project/`) shassi yo'q, u faqat Blender faylida bor.
 - Taglikning mustahkamligi va devorlarning chop etishga yaroqliligi sinalmagan.
