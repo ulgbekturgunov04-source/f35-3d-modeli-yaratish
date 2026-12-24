@@ -11,6 +11,7 @@ Maket qurolsiz va harbiy belgilarsiz. Dvigatel, ventilyator, soplo va sensorlar 
 | Papka | Ichida |
 |---|---|
 | `project/` | Modelning o'zi: qismlar, yig'ma va Try it sahnasi |
+| `blender/` | Tayyor Blender fayli, GLB nusxasi va ularni yaratadigan skript |
 | `generator/` | Modelni yaratadigan Python skriptlari |
 | `viewer/` | Modelni rasmga oladigan skript |
 | `images/` | Tayyor rasm |
@@ -21,6 +22,26 @@ Maket qurolsiz va harbiy belgilarsiz. Dvigatel, ventilyator, soplo va sensorlar 
 
 ```bash
 base64 -d project/body.stl.txt > body.stl
+```
+
+## Blender
+
+![Blender'da olingan kadr](images/blender.png)
+
+`blender/f35b.blend` Blender 4.5 LTS da yaratilgan, 4.2 da ham ochildi (yangiroq faylligi haqida ogohlantiradi). Boshqa dasturlar uchun `blender/f35b.glb` bor.
+
+- O'lchami haqiqiy: 1 birlik = 1 metr, uzunligi 15,6 m, burni -Y tomonda.
+- Lyukni ochish: `F35B_Control` ni tanlang, Object Properties > Custom Properties ichida `fan_door_deg` ni o'zgartiring (0 yopiq, 68 ochiq).
+- Tayyor kadr: 240 kadr, 24 fps. Kamera samolyot atrofida bir marta aylanadi, lyuk ochilib yopiladi.
+- Kameralar: `Cam_Turntable`, `Cam_Closeup`, `Cam_Below`, `Cam_Rear`.
+- Fon: `Sky above clouds` yoki `Studio grey`.
+- Taglik `Stand (hidden)` kolleksiyasida yashirilgan.
+- UV yoyilmasi yo'q, materiallar protsedurali.
+
+Fayl Cycles bilan tekshirilgan, EEVEE sinalmagan. Qayta yaratish uchun 3D Builds buyrug'ining `--built` eksporti va `bpy` 4.5 kerak:
+
+```bash
+python blender/make_blend.py built.json blender
 ```
 
 ## Modelni qayta yaratish
