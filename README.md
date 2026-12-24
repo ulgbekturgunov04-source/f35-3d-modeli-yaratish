@@ -1,0 +1,1 @@
+# f35-3d-modeli-yaratish
