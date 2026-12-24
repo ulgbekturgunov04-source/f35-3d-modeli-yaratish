@@ -1,0 +1,24 @@
+partdown 2
+assembly "F-35B stol maketi, 1:48" {
+  use stand = part("stand.part")
+  use airframe = part("airframe.part")
+  use canopy = part("canopy.part")
+  use sensor_window = part("sensor_window.part")
+  use nozzle = part("nozzle.part")
+  use lift_fan = part("lift_fan.part")
+  use fan_door = part("fan_door.part")
+  use hinge_pin = part("hinge_pin.part")
+
+  joint on_stand = fixed(stand.top, airframe.stand_top)
+  joint canopy_fit = fixed(airframe.origin, canopy.origin, same_way: true)
+  joint window_fit = fixed(airframe.origin, sensor_window.origin, same_way: true)
+  joint nozzle_fit = fixed(airframe.nozzle_seat, nozzle.seat)
+  joint fan_fit = fixed(airframe.well_floor, lift_fan.seat)
+  // The one moving part, for display: the lift-fan door tips up at the front
+  // why: it stops just past upright, so its own weight keeps it open
+  joint door_open = revolute(airframe.hinge, fan_door.hinge, limit: 0..105 deg, at: 105 deg)
+  joint pin_fit = fixed(fan_door.pin_seat, hinge_pin.middle)
+
+  pose yopiq = [door_open: 0 deg]
+  pose ochiq = [door_open: 105 deg]
+}

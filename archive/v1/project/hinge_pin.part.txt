@@ -1,0 +1,10 @@
+partdown 2
+part "Sharnir simi" {
+  material "304 stainless"
+  color "#c4c8cb"
+  bought
+  designation "Zanglamas sim, 1 mm x 15 mm"
+  sketch wire_plan on xy { wire = circle(d: 1) }
+  wire = extrude(wire_plan, 15, both: true)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

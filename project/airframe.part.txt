@@ -1,0 +1,45 @@
+partdown 2
+part "Samolyot korpusi" {
+  // rough: cross-sections are estimated from photos between the measured outlines
+  material "PA12"
+  color "#62686c"
+  made by print(process: "SLS")
+  or made by print(process: "SLA"), material "Tough resin" (density: 0.00115 g/mm3)
+
+  // Smooth body, wings and tails in one skin
+  body = import("body.stl")
+  // Slot for the stand, at the balance point
+  sketch slot_plan on xy(-14.0) { slot = rect(6.3, 16.3, center: [0, 17], corner: 1) }
+  stand_slot = cut(slot_plan, depth: 30)
+  // Blind intakes behind the swept lips
+  intakes = cut(import: "intake.stl")
+  color intakes "#2a2d30"
+  // Room for the cabin under the canopy
+  cabin_tub = cut(import: "tub.stl")
+  color cabin_tub "#33373a"
+  // Blind well for the fan disc
+  fan_well = cut(import: "well.stl")
+  color fan_well "#4a4f53"
+  // Formation strips on the wings, fins and intakes
+  glow_strips = cut(import: "strips.stl")
+  color glow_strips "#cdd4a4"
+  red_lamp = cut(import: "lamp_red.stl")
+  color red_lamp "#b8322a"
+  green_lamp = cut(import: "lamp_green.stl")
+  color green_lamp "#2f8f4c"
+  // Small dark windows, shallow and with nothing behind them
+  small_windows = cut(import: "windows.stl")
+  color small_windows "#22384f"
+  vent_grilles = cut(import: "vents.stl")
+  color vent_grilles "#1f2225"
+  // Paler bands along the panel edges, 0.07 mm deep
+  edge_bands = cut(import: "bands.stl")
+  color edge_bands "#7d8386"
+  // Fine panel seams, 0.24 mm deep
+  panel_seams = cut(import: "seams.stl")
+  color panel_seams "#2b2f32"
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stand_top = place(origin: [0, 17, -14.0], z: [0, 0, -1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, -42.0, 17.3], z: [-1, 0, 0], x: [0, -1, 0])
+}

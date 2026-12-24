@@ -1,0 +1,14 @@
+partdown 2
+part "Kabina oynasi" {
+  material "Smoked clear resin" (density: 0.00118 g/mm3)
+  color "#7d5f38"
+  made by print(process: "SLA")
+  or made by thermoform, material "PETG"
+
+  // Thin clear shell that sits flush in the body
+  glass = import("glass.stl")
+  // The bow frame across it
+  bow_frame = import("bow.stl")
+  color bow_frame "#2c3033"
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,429 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.148",
+ "physics": 7,
+ "result": "simulated",
+ "place": "desk",
+ "scaleProp": false,
+ "design": {
+  "loose": [
+   "airframe"
+  ],
+  "standIns": {
+   "airframe": [
+    {
+     "box": [
+      60,
+      68.6,
+      31
+     ],
+     "at": [
+      0.0,
+      -25.7,
+      -7.5
+     ]
+    },
+    {
+     "box": [
+      60,
+      84.6,
+      30
+     ],
+     "at": [
+      0.0,
+      67.7,
+      -7.0
+     ]
+    },
+    {
+     "box": [
+      26.7,
+      16.799999999999997,
+      31.4
+     ],
+     "at": [
+      -16.65,
+      17.0,
+      -7.699999999999999
+     ]
+    },
+    {
+     "box": [
+      26.7,
+      16.799999999999997,
+      31.4
+     ],
+     "at": [
+      16.65,
+      17.0,
+      -7.699999999999999
+     ]
+    },
+    {
+     "box": [
+      6.6,
+      16.799999999999997,
+      22
+     ],
+     "at": [
+      0.0,
+      17.0,
+      -3.0
+     ]
+    },
+    {
+     "box": [
+      28,
+      90,
+      24
+     ],
+     "at": [
+      0.0,
+      -105.0,
+      -4.0
+     ]
+    },
+    {
+     "box": [
+      70,
+      55,
+      3
+     ],
+     "at": [
+      -65.0,
+      57.5,
+      -0.5
+     ]
+    },
+    {
+     "box": [
+      70,
+      55,
+      3
+     ],
+     "at": [
+      65.0,
+      57.5,
+      -0.5
+     ]
+    }
+   ],
+   "stand": [
+    {
+     "box": [
+      80,
+      110,
+      "stand.base_t"
+     ],
+     "at": [
+      0,
+      17,
+      "stand.base_t / 2"
+     ]
+    },
+    {
+     "box": [
+      8,
+      30,
+      "stand.height - 23.85 mm - stand.base_t"
+     ],
+     "at": [
+      0,
+      17,
+      "(stand.height - 23.85 mm + stand.base_t) / 2"
+     ]
+    },
+    {
+     "box": [
+      5.8,
+      15.8,
+      9.2
+     ],
+     "at": [
+      0,
+      17,
+      "stand.height - 19.25 mm"
+     ]
+    }
+   ],
+   "canopy": [],
+   "cockpit": [],
+   "sensor_window": [],
+   "nozzle": [],
+   "lift_fan": [],
+   "hinge_pin": []
+  }
+ },
+ "joints": {
+  "door_open": {
+   "start": 0,
+   "friction": "0.02 N·mm",
+   "sound": "plain"
+  }
+ },
+ "grips": {
+  "fan_door": {
+   "kind": "pinch",
+   "at": [
+    0,
+    -70.6,
+    20.6
+   ],
+   "from": [
+    -0.5,
+    -0.2,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "airframe": {
+   "kind": "claw",
+   "at": [
+    0,
+    22,
+    0
+   ],
+   "from": [
+    0,
+    0.25,
+    1
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  }
+ },
+ "props": {
+  "book": {
+   "model": "book",
+   "at": [
+    -245,
+    40,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    14
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    285,
+    -25,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    -60
+   ]
+  },
+  "pencil": {
+   "model": "pencil",
+   "at": [
+    120,
+    -190,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    24
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   -42,
+   17
+  ],
+  "at": [
+   0,
+   -8,
+   82
+  ],
+  "span": 420
+ },
+ "scenes": [
+  {
+   "title": "Ventilyator lyuki",
+   "seconds": 9,
+   "expect": [
+    "airframe on stand",
+    "design stays upright",
+    "joint of door_open under 3 deg"
+   ],
+   "inputs": [
+    "85 mm <= stand.height <= 115 mm"
+   ],
+   "steps": [
+    {
+     "t": 0.8,
+     "for": 1.6,
+     "camera": {
+      "from": [
+       -58,
+       30
+      ],
+      "at": [
+       "airframe",
+       0,
+       -50,
+       16
+      ],
+      "span": 220
+     },
+     "button": "Lyukni ochish"
+    },
+    {
+     "t": 1.8,
+     "for": 1.4,
+     "drive": "door_open",
+     "to": 100,
+     "grip": "fan_door",
+     "steady": true
+    },
+    {
+     "t": 5,
+     "for": 1.2,
+     "drive": "door_open",
+     "to": 0,
+     "grip": "fan_door",
+     "steady": true,
+     "button": "Lyukni yopish"
+    },
+    {
+     "t": 6.6,
+     "for": 1.8,
+     "camera": {
+      "from": [
+       -42,
+       17
+      ],
+      "at": [
+       0,
+       -8,
+       82
+      ],
+      "span": 420
+     }
+    }
+   ]
+  },
+  {
+   "title": "Taglikdan olish",
+   "seconds": 10,
+   "expect": [
+    "airframe on stand",
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     -36,
+     12
+    ],
+    "at": [
+     0,
+     -5,
+     130
+    ],
+    "span": 560
+   },
+   "inputs": [
+    "85 mm <= stand.height <= 115 mm"
+   ],
+   "steps": [
+    {
+     "t": 0.8,
+     "for": 1.2,
+     "carry": "airframe",
+     "to": [
+      0,
+      -10,
+      "stand.height + 95 mm"
+     ],
+     "turn": [
+      -6,
+      0,
+      0
+     ],
+     "lift": 0,
+     "button": "Qoʻlga olish"
+    },
+    {
+     "t": 2,
+     "for": 1.6,
+     "carry": "airframe",
+     "to": [
+      -90,
+      -70,
+      "stand.height + 120 mm"
+     ],
+     "turn": [
+      8,
+      -24,
+      22
+     ],
+     "lift": 0
+    },
+    {
+     "t": 3.6,
+     "for": 1.8,
+     "carry": "airframe",
+     "to": [
+      80,
+      -30,
+      "stand.height + 130 mm"
+     ],
+     "turn": [
+      4,
+      22,
+      -24
+     ],
+     "lift": 0
+    },
+    {
+     "t": 5.4,
+     "for": 1.6,
+     "carry": "airframe",
+     "to": [
+      0,
+      0,
+      "stand.height + 60 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0
+    },
+    {
+     "t": 7,
+     "for": 1.4,
+     "carry": "airframe",
+     "to": [
+      0,
+      0,
+      "stand.height + 0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Ventilyator lyuki" {
+  material "PA12"
+  color "#62686c"
+  made by print(process: "SLS")
+  or made by print(process: "SLA"), material "Tough resin" (density: 0.00115 g/mm3)
+
+  // Outside follows the body, with a round barrel for the hinge pin
+  lid = import("door_skin.stl")
+  rim_band = cut(import: "door_band.stl")
+  color rim_band "#7d8386"
+  frame hinge = place(origin: [0, -42.0, 17.3], z: [1, 0, 0], x: [0, -1, 0])
+  frame pin_seat = place(origin: [0.6, -42.0, 17.3], z: [1, 0, 0], x: [0, -1, 0])
+}

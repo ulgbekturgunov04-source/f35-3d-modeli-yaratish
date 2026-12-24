@@ -1,0 +1,11 @@
+partdown 2
+part "Koʻtarish ventilyatori (maket)" {
+  // rough: a solid disc with raised ribs that hints at a fan and cannot turn
+  material "Tough resin" (density: 0.00115 g/mm3)
+  color "#9a9fa2"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12"
+
+  disc = import("fan.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

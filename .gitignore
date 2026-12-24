@@ -1,0 +1,16 @@
+# Build output
+out/
+*.mesh.txt
+__pycache__/
+*.pyc
+
+# Installed packages
+node_modules/
+.venv/
+
+# Private settings
+.env
+.env.*
+
+# Reference pictures: links only, see reference/MANBALAR.md
+reference/photos/

@@ -1,0 +1,20 @@
+partdown 2
+part "Koʻtarish ventilyatori (maket)" {
+  // rough: a solid disc with raised ribs that hints at a fan and cannot turn
+  material "PA12"
+  color "#c9ccce"
+  made by print(process: "SLA")
+  or made by machine, material "6061-T6"
+
+  param ribs: count = 18 in 8..28 "Qovurgʻalar soni"
+  sketch disc_plan on xy { disc = circle(d: 20.8) }
+  disc = extrude(disc_plan, 11.6)
+  sketch dish_plan on disc.top { dish = circle(d: 19.2) }
+  dish = cut(dish_plan, depth: 3.4)
+  color dish "#3a3d40"
+  sketch rib_plan on xy(7.6) { ribs = spin(polygon([[2, -0.5], [9.8, 0.6], [9.8, 1.5], [2, 0.5]]), count: ribs) }
+  rib_ring = extrude(rib_plan, 2.6)
+  sketch hub_plan on xz { half = path([0, 7], line([3.4, 7]), line([3.4, 9.6]), arc([0, 11.9], radius: 4.4, way: ccw)) }
+  hub = revolve(hub_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

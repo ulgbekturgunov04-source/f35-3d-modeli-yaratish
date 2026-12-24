@@ -1,0 +1,30 @@
+partdown 2
+part "Soplo" {
+  // rough: one solid display shape, not a working nozzle
+  material "PA12"
+  color "#4a4742"
+  made by print(process: "SLA")
+  or made by turn, material "6061-T6"
+
+  param petals: count = 15 in 9..20 "Tishlar soni"
+  param length: length = 24 in 18..30 "Uzunligi"
+
+  // Plug that glues into the body
+  sketch plug_plan on xy { plug = circle(d: 22) }
+  plug = extrude(plug_plan, 12)
+  // Tapered faceted skirt
+  sketch skirt_low on xy(11) { ring = circle(d: 25.6) }
+  sketch skirt_mid on xy(17) { ring = turn(ngon(petals, across: 26), 90 deg) }
+  sketch skirt_high on xy(11 + length) { ring = turn(ngon(petals, across: 21.4), 90 deg) }
+  collar = loft([skirt_low, skirt_mid])
+  skirt = loft([skirt_mid, skirt_high])
+  // Sawtooth rim, one tooth to a petal
+  sketch tooth_plan on xz { tooth = polygon([[-2.6, 11 + length + 1], [2.6, 11 + length + 1], [0, 11 + length - 3.6]]) }
+  tooth = cut(tooth_plan, depth: 30)
+  teeth = spin(tooth, count: petals, about: z)
+  // Shallow blind recess, closed at the bottom
+  sketch recess_plan on xz { half = polygon([[0, 60], [9.4, 60], [9.4, 11 + length], [8.6, 20], [3, 18.5], [0, 23]]) }
+  recess = cut(recess_plan, axis: y)
+  color recess "#26231f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

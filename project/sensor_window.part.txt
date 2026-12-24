@@ -1,0 +1,10 @@
+partdown 2
+part "Sensor oynasi (maket)" {
+  // rough: a solid faceted block, with nothing inside
+  material "Smoked clear resin" (density: 0.00118 g/mm3)
+  color "#8a6a35"
+  made by print(process: "SLA")
+  or made by machine, material "PMMA" (density: 0.00119 g/mm3)
+  facets = import("gem.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

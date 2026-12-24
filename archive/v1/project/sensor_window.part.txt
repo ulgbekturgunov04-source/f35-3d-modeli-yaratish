@@ -1,0 +1,15 @@
+partdown 2
+part "Sensor oynasi (maket)" {
+  // rough: a solid faceted gem, with nothing inside
+  material "Clear resin" (density: 0.00118 g/mm3)
+  color "#b9772c"
+  made by print(process: "SLA")
+  or made by machine, material "PMMA" (density: 0.00119 g/mm3)
+  let rim = [[0, -137], [4.6, -131], [4.6, -124], [0, -119], [-4.6, -124], [-4.6, -131]]
+  sketch base_plan on xy(-10.4) { gem = polygon(rim) }
+  base = extrude(base_plan, 3.6, down: true)
+  sketch tip_plan on xy(-18.6) { gem = polygon([[0, -131.5], [1.9, -129.5], [1.9, -126.5], [0, -124.5], [-1.9, -126.5], [-1.9, -129.5]]) }
+  sketch top_plan on xy(-14) { gem = polygon(rim) }
+  facets = loft([top_plan, tip_plan])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
