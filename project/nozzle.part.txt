@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Soplo (maket)" {
   // rough: one solid display shape, closed inside, not a working nozzle
   material "Tough resin" (density: 0.00115 g/mm3)

@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Samolyot korpusi" {
   // rough: cross-sections are estimated from photos between the measured outlines
   material "PA12"
@@ -9,8 +9,8 @@ part "Samolyot korpusi" {
   // Smooth body, wings and tails in one skin
   body = import("body.stl")
   // Slot for the stand, at the balance point
-  sketch slot_plan on xy(-14.0) { slot = rect(6.3, 16.3, center: [0, 17], corner: 1) }
-  stand_slot = cut(slot_plan, depth: 30)
+  sketch slot_plan on xy(-14.0 mm) { slot = rect(6.3 mm, 16.3 mm, center: [0, 17 mm], corner: 1 mm) }
+  stand_slot = cut(slot_plan, depth: 30 mm)
   // Blind intakes behind the swept lips
   intakes = cut(import: "intake.stl")
   color intakes "#2a2d30"
@@ -38,8 +38,21 @@ part "Samolyot korpusi" {
   // Fine panel seams, 0.24 mm deep
   panel_seams = cut(import: "seams.stl")
   color panel_seams "#2b2f32"
+  // Bays for the landing gear, with ribbed walls, and lugs and channels for its hinge wires
+  gear_bays = cut(import: "gear_bays.stl")
+  color gear_bays "#8d8f86"
 
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame stand_top = place(origin: [0, 17, -14.0], z: [0, 0, -1], x: [1, 0, 0])
-  frame hinge = place(origin: [0, -42.0, 17.3], z: [-1, 0, 0], x: [0, -1, 0])
+  frame stand_top = place(origin: [0, 17 mm, -14.0 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, -42.0 mm, 17.3 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame nose_gear_hinge = place(origin: [0, -82 mm, -9.6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame left_gear_hinge = place(origin: [36.5 mm, 48 mm, -1.5 mm], z: [-0.767364, 0.567901, 0.297726], x: [0.594878, 0.803816, 0])
+  frame right_gear_hinge = place(origin: [-36.5 mm, 48 mm, -1.5 mm], z: [0.767364, 0.567901, 0.297726], x: [-0.594878, 0.803816, 0])
+  frame left_nose_door_hinge = place(origin: [4.75 mm, -115 mm, -16.276 mm], z: [0, -0.999067, 0.043198], x: [-1, 0, 0])
+  frame right_nose_door_hinge = place(origin: [-4.75 mm, -115 mm, -16.276 mm], z: [0, -0.999067, 0.043198], x: [1, 0, 0])
+  frame left_main_door_hinge = place(origin: [43.3 mm, 16 mm, -7.887 mm], z: [0, -0.999986, -0.00534], x: [-1, 0, 0])
+  frame right_main_door_hinge = place(origin: [-43.3 mm, 16 mm, -7.887 mm], z: [0, -0.999986, -0.00534], x: [1, 0, 0])
+  frame nose_wire_seat = place(origin: [-6.6 mm, -82 mm, -9.6 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame left_wire_seat = place(origin: [32.893 mm, 50.669 mm, -0.101 mm], z: [0.767364, -0.567901, -0.297726], x: [-0.594878, -0.803816, 0])
+  frame right_wire_seat = place(origin: [-32.893 mm, 50.669 mm, -0.101 mm], z: [-0.767364, -0.567901, -0.297726], x: [0.594878, -0.803816, 0])
 }

@@ -1,0 +1,16 @@
+partdown 3
+part "Asosiy shassi eshigi" {
+  material "Tough resin" (density: 0.00115 g/mm3)
+  color "#62686c"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12", warning "Ingichka joylari SLS chopda moʻrt chiqishi mumkin"
+
+  // why: a hinge this small cannot be printed, so on a print the door is glued shut or open
+  door = import("main_door_skin.stl")
+  // Stiffer lining on the inside
+  lining = import("main_door_inner.stl")
+  color lining "#a9a48f"
+  rim_band = cut(import: "main_door_band.stl")
+  color rim_band "#7d8386"
+  frame hinge = place(origin: [43.3 mm, 16 mm, -7.887 mm], z: [0, -0.999986, -0.00534], x: [-1, 0, 0])
+}

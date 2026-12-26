@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Kabina oynasi" {
   material "Smoked clear resin" (density: 0.00118 g/mm3)
   color "#7d5f38"

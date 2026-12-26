@@ -1,0 +1,23 @@
+partdown 3
+part "Old shassi" {
+  // rough: plain shapes sized from photos; the wheel does not turn
+  material "Tough resin" (density: 0.00115 g/mm3)
+  color "#c9cac5"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12", warning "Ingichka joylari SLS chopda moʻrt chiqishi mumkin"
+
+  // Leg, wheel and fittings, printed in one piece and painted
+  leg = import("nose_white.stl")
+  color leg "#c9cac5"
+  piston = import("nose_chrome.stl")
+  color piston "#d9dcde"
+  lamp_body = import("nose_lamp.stl")
+  color lamp_body "#8d9194"
+  lamp_glass = import("nose_lens.stl")
+  color lamp_glass "#fff4dc"
+  tyre = import("nose_tyre.stl")
+  color tyre "#1a1b1c"
+  wheel_hub = import("nose_hub.stl")
+  color wheel_hub "#d5d6d2"
+  frame pivot = place(origin: [0, -82 mm, -9.6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

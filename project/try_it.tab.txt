@@ -1,7 +1,8 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "3.148",
+ "format": "4.159",
+ "migratedFrom": "tfxv96=8i0tmw",
  "physics": 7,
  "result": "simulated",
  "place": "desk",
@@ -14,135 +15,135 @@
    "airframe": [
     {
      "box": [
-      60,
-      68.6,
-      31
+      "60 mm",
+      "68.6 mm",
+      "31 mm"
      ],
      "at": [
       0.0,
-      -25.7,
-      -7.5
+      "-25.7 mm",
+      "-7.5 mm"
      ]
     },
     {
      "box": [
-      60,
-      84.6,
-      30
+      "60 mm",
+      "84.6 mm",
+      "30 mm"
      ],
      "at": [
       0.0,
-      67.7,
-      -7.0
+      "67.7 mm",
+      "-7 mm"
      ]
     },
     {
      "box": [
-      26.7,
-      16.799999999999997,
-      31.4
+      "26.7 mm",
+      "16.799999999999997 mm",
+      "31.4 mm"
      ],
      "at": [
-      -16.65,
-      17.0,
-      -7.699999999999999
+      "-16.65 mm",
+      "17 mm",
+      "-7.699999999999999 mm"
      ]
     },
     {
      "box": [
-      26.7,
-      16.799999999999997,
-      31.4
+      "26.7 mm",
+      "16.799999999999997 mm",
+      "31.4 mm"
      ],
      "at": [
-      16.65,
-      17.0,
-      -7.699999999999999
+      "16.65 mm",
+      "17 mm",
+      "-7.699999999999999 mm"
      ]
     },
     {
      "box": [
-      6.6,
-      16.799999999999997,
-      22
-     ],
-     "at": [
-      0.0,
-      17.0,
-      -3.0
-     ]
-    },
-    {
-     "box": [
-      28,
-      90,
-      24
+      "6.6 mm",
+      "16.799999999999997 mm",
+      "22 mm"
      ],
      "at": [
       0.0,
-      -105.0,
-      -4.0
+      "17 mm",
+      "-3 mm"
      ]
     },
     {
      "box": [
-      70,
-      55,
-      3
+      "28 mm",
+      "90 mm",
+      "24 mm"
      ],
      "at": [
-      -65.0,
-      57.5,
-      -0.5
+      0.0,
+      "-105 mm",
+      "-4 mm"
      ]
     },
     {
      "box": [
-      70,
-      55,
-      3
+      "70 mm",
+      "55 mm",
+      "3 mm"
      ],
      "at": [
-      65.0,
-      57.5,
-      -0.5
+      "-65 mm",
+      "57.5 mm",
+      "-0.5 mm"
+     ]
+    },
+    {
+     "box": [
+      "70 mm",
+      "55 mm",
+      "3 mm"
+     ],
+     "at": [
+      "65 mm",
+      "57.5 mm",
+      "-0.5 mm"
      ]
     }
    ],
    "stand": [
     {
      "box": [
-      80,
-      110,
+      "80 mm",
+      "110 mm",
       "stand.base_t"
      ],
      "at": [
       0,
-      17,
+      "17 mm",
       "stand.base_t / 2"
      ]
     },
     {
      "box": [
-      8,
-      30,
+      "8 mm",
+      "30 mm",
       "stand.height - 23.85 mm - stand.base_t"
      ],
      "at": [
       0,
-      17,
+      "17 mm",
       "(stand.height - 23.85 mm + stand.base_t) / 2"
      ]
     },
     {
      "box": [
-      5.8,
-      15.8,
-      9.2
+      "5.8 mm",
+      "15.8 mm",
+      "9.2 mm"
      ],
      "at": [
       0,
-      17,
+      "17 mm",
       "stand.height - 19.25 mm"
      ]
     }
@@ -153,12 +154,32 @@
    "nozzle": [],
    "lift_fan": [],
    "hinge_pin": []
-  }
+  },
+  "flexible": [
+   "nose_wire",
+   "left_wire",
+   "right_wire",
+   "nose_gear",
+   "main_gear_left",
+   "main_gear_right",
+   "nose_door_left",
+   "nose_door_right",
+   "main_door_left",
+   "main_door_right"
+  ]
  },
  "joints": {
   "door_open": {
    "start": 0,
    "friction": "0.02 N·mm",
+   "sound": "plain"
+  },
+  "shassi": {
+   "friction": "1.5 N·mm",
+   "sound": "plain"
+  },
+  "shassi_eshiklari": {
+   "friction": "1 N·mm",
    "sound": "plain"
   }
  },
@@ -167,8 +188,8 @@
    "kind": "pinch",
    "at": [
     0,
-    -70.6,
-    20.6
+    "-70.6 mm",
+    "20.6 mm"
    ],
    "from": [
     -0.5,
@@ -185,7 +206,7 @@
    "kind": "claw",
    "at": [
     0,
-    22,
+    "22 mm",
     0
    ],
    "from": [
@@ -204,59 +225,59 @@
   "book": {
    "model": "book",
    "at": [
-    -245,
-    40,
+    "-245 mm",
+    "40 mm",
     0
    ],
    "turn": [
     0,
     0,
-    14
+    "14 deg"
    ]
   },
   "mug": {
    "model": "mug",
    "at": [
-    285,
-    -25,
+    "285 mm",
+    "-25 mm",
     0
    ],
    "turn": [
     0,
     0,
-    -60
+    "-60 deg"
    ]
   },
   "pencil": {
    "model": "pencil",
    "at": [
-    120,
-    -190,
+    "120 mm",
+    "-190 mm",
     0
    ],
    "turn": [
     0,
     0,
-    24
+    "24 deg"
    ]
   }
  },
  "camera": {
   "from": [
-   -42,
-   17
+   "-42 deg",
+   "17 deg"
   ],
   "at": [
    0,
-   -8,
-   82
+   "-8 mm",
+   "82 mm"
   ],
-  "span": 420
+  "span": "420 mm"
  },
  "scenes": [
   {
    "title": "Ventilyator lyuki",
-   "seconds": 9,
+   "duration": "9 s",
    "expect": [
     "airframe on stand",
     "design stays upright",
@@ -267,34 +288,48 @@
    ],
    "steps": [
     {
-     "t": 0.8,
-     "for": 1.6,
+     "t": 0,
+     "for": "0.1 s",
+     "drive": "shassi",
+     "to": 0,
+     "hold": "999 s"
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "drive": "shassi_eshiklari",
+     "to": "92 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.6 s",
      "camera": {
       "from": [
-       -58,
-       30
+       "-58 deg",
+       "30 deg"
       ],
       "at": [
        "airframe",
        0,
-       -50,
-       16
+       "-50 mm",
+       "16 mm"
       ],
-      "span": 220
+      "span": "220 mm"
      },
      "button": "Lyukni ochish"
     },
     {
-     "t": 1.8,
-     "for": 1.4,
+     "t": "1.8 s",
+     "for": "1.4 s",
      "drive": "door_open",
-     "to": 100,
+     "to": "100 deg",
      "grip": "fan_door",
      "steady": true
     },
     {
-     "t": 5,
-     "for": 1.2,
+     "t": "5 s",
+     "for": "1.2 s",
      "drive": "door_open",
      "to": 0,
      "grip": "fan_door",
@@ -302,57 +337,71 @@
      "button": "Lyukni yopish"
     },
     {
-     "t": 6.6,
-     "for": 1.8,
+     "t": "6.6 s",
+     "for": "1.8 s",
      "camera": {
       "from": [
-       -42,
-       17
+       "-42 deg",
+       "17 deg"
       ],
       "at": [
        0,
-       -8,
-       82
+       "-8 mm",
+       "82 mm"
       ],
-      "span": 420
+      "span": "420 mm"
      }
     }
    ]
   },
   {
    "title": "Taglikdan olish",
-   "seconds": 10,
+   "duration": "10 s",
    "expect": [
     "airframe on stand",
     "design stays upright"
    ],
    "camera": {
     "from": [
-     -36,
-     12
+     "-36 deg",
+     "12 deg"
     ],
     "at": [
      0,
-     -5,
-     130
+     "-5 mm",
+     "130 mm"
     ],
-    "span": 560
+    "span": "560 mm"
    },
    "inputs": [
     "85 mm <= stand.height <= 115 mm"
    ],
    "steps": [
     {
-     "t": 0.8,
-     "for": 1.2,
+     "t": 0,
+     "for": "0.1 s",
+     "drive": "shassi",
+     "to": 0,
+     "hold": "999 s"
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "drive": "shassi_eshiklari",
+     "to": "92 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
      "carry": "airframe",
      "to": [
       0,
-      -10,
+      "-10 mm",
       "stand.height + 95 mm"
      ],
      "turn": [
-      -6,
+      "-6 deg",
       0,
       0
      ],
@@ -360,40 +409,40 @@
      "button": "Qoʻlga olish"
     },
     {
-     "t": 2,
-     "for": 1.6,
+     "t": "2 s",
+     "for": "1.6 s",
      "carry": "airframe",
      "to": [
-      -90,
-      -70,
+      "-90 mm",
+      "-70 mm",
       "stand.height + 120 mm"
      ],
      "turn": [
-      8,
-      -24,
-      22
+      "8 deg",
+      "-24 deg",
+      "22 deg"
      ],
      "lift": 0
     },
     {
-     "t": 3.6,
-     "for": 1.8,
+     "t": "3.6 s",
+     "for": "1.8 s",
      "carry": "airframe",
      "to": [
-      80,
-      -30,
+      "80 mm",
+      "-30 mm",
       "stand.height + 130 mm"
      ],
      "turn": [
-      4,
-      22,
-      -24
+      "4 deg",
+      "22 deg",
+      "-24 deg"
      ],
      "lift": 0
     },
     {
-     "t": 5.4,
-     "for": 1.6,
+     "t": "5.4 s",
+     "for": "1.6 s",
      "carry": "airframe",
      "to": [
       0,
@@ -408,8 +457,8 @@
      "lift": 0
     },
     {
-     "t": 7,
-     "for": 1.4,
+     "t": "7 s",
+     "for": "1.4 s",
      "carry": "airframe",
      "to": [
       0,
@@ -422,6 +471,117 @@
       0
      ],
      "lift": 0
+    }
+   ]
+  },
+  {
+   "title": "Shassi",
+   "duration": "12 s",
+   "expect": [
+    "airframe on stand",
+    "design stays upright",
+    "joint of shassi under 3 deg",
+    "joint of shassi_eshiklari over 88 deg"
+   ],
+   "inputs": [
+    "85 mm <= stand.height <= 115 mm"
+   ],
+   "joints": {
+    "door_open": {
+     "start": 0,
+     "friction": "0.02 N·mm",
+     "sound": "plain"
+    }
+   },
+   "camera": {
+    "from": [
+     "-42 deg",
+     "9 deg"
+    ],
+    "at": [
+     0,
+     "-8 mm",
+     "82 mm"
+    ],
+    "span": "420 mm"
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "drive": "shassi",
+     "to": 0,
+     "hold": "999 s"
+    },
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "drive": "shassi_eshiklari",
+     "to": "92 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.6 s",
+     "for": "1.4 s",
+     "camera": {
+      "from": [
+       "-52 deg",
+       "-5 deg"
+      ],
+      "at": [
+       "airframe",
+       0,
+       "-30 mm",
+       "-16 mm"
+      ],
+      "span": "250 mm"
+     },
+     "button": "Shassini yigʻish"
+    },
+    {
+     "t": "2 s",
+     "for": "1.8 s",
+     "drive": "shassi",
+     "to": "90 deg",
+     "hold": "999 s"
+    },
+    {
+     "t": "4.2 s",
+     "for": "1.2 s",
+     "drive": "shassi_eshiklari",
+     "to": 0,
+     "hold": "999 s"
+    },
+    {
+     "t": "6.4 s",
+     "for": "1.2 s",
+     "drive": "shassi_eshiklari",
+     "to": "92 deg",
+     "hold": "999 s",
+     "button": "Shassini tushirish"
+    },
+    {
+     "t": "7.9 s",
+     "for": "1.8 s",
+     "drive": "shassi",
+     "to": 0,
+     "hold": "999 s"
+    },
+    {
+     "t": "10.2 s",
+     "for": "1.4 s",
+     "camera": {
+      "from": [
+       "-42 deg",
+       "9 deg"
+      ],
+      "at": [
+       0,
+       "-8 mm",
+       "82 mm"
+      ],
+      "span": "420 mm"
+     }
     }
    ]
   }

@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 assembly "F-35B stol maketi, 1:48" {
   use stand = part("stand.part")
   use airframe = part("airframe.part")
@@ -9,19 +9,48 @@ assembly "F-35B stol maketi, 1:48" {
   use lift_fan = part("lift_fan.part")
   use fan_door = part("fan_door.part")
   use hinge_pin = part("hinge_pin.part")
+  use nose_gear = part("nose_gear.part")
+  use main_gear_left = part("main_gear.part")
+  use main_gear_right = part("main_gear.part", mirror: yz)
+  use nose_door_left = part("nose_gear_door.part")
+  use nose_door_right = part("nose_gear_door.part", mirror: yz)
+  use main_door_left = part("main_gear_door.part")
+  use main_door_right = part("main_gear_door.part", mirror: yz)
+  use nose_wire = part("gear_wire.part", length: 22 mm)
+  use left_wire = part("gear_wire.part", length: 16 mm)
+  use right_wire = part("gear_wire.part", length: 16 mm)
 
   joint on_stand = fixed(stand.top, airframe.stand_top)
   joint canopy_fit = fixed(airframe.origin, canopy.origin, same_way: true)
   joint cockpit_fit = fixed(airframe.origin, cockpit.origin, same_way: true)
   joint window_fit = fixed(airframe.origin, sensor_window.origin, same_way: true)
-  joint nozzle_fit = fixed(airframe.origin, nozzle.origin, same_way: true)
+  // why: the user moved the nozzle here by hand
+  joint nozzle_fit = fixed(airframe.origin, nozzle.origin, same_way: true, offset_a: place(origin: [3.900002 mm, -2 mm, -4.900002 mm], z: [1, 0, 0], x: [0, 0, -1]))
   joint fan_fit = fixed(airframe.origin, lift_fan.origin, same_way: true)
-  // The one moving part, for display: the lift-fan door tips up at the front
+  // The lift-fan door tips up at the front
   // why: it shows 68 deg, as in the photos, and stops past upright, where its own weight holds it
   joint door_open = revolute(airframe.hinge, fan_door.hinge, limit: 0..100 deg, at: 68 deg)
   joint pin_fit = fixed(fan_door.pin_seat, hinge_pin.middle)
 
-  pose yopiq = [door_open: 0 deg]
-  pose qalqish = [door_open: 68 deg]
-  pose tayanchda = [door_open: 100 deg]
+  // Landing gear: 0 is down and 90 folded away. All three legs move together
+  // why: fold the legs only while the doors are open, then shut the doors, or they meet
+  joint shassi = revolute(airframe.nose_gear_hinge, nose_gear.pivot, same_way: true, limit: 0..90 deg, at: 0 deg)
+  joint left_leg = revolute(airframe.left_gear_hinge, main_gear_left.pivot, same_way: true, follows: shassi, ratio: 1.01227, at: 0 deg)
+  joint right_leg = revolute(airframe.right_gear_hinge, main_gear_right.pivot, same_way: true, follows: shassi, ratio: -1.01227, at: 0 deg)
+  // Its doors: 0 is shut and 92 open. All four move together
+  joint shassi_eshiklari = revolute(airframe.left_nose_door_hinge, nose_door_left.hinge, same_way: true, limit: 0..92 deg, at: 92 deg)
+  joint right_nose_door = revolute(airframe.right_nose_door_hinge, nose_door_right.hinge, same_way: true, follows: shassi_eshiklari, ratio: -1, at: -92 deg)
+  joint left_main_door = revolute(airframe.left_main_door_hinge, main_door_left.hinge, same_way: true, follows: shassi_eshiklari, ratio: 0.95652, at: 88 deg)
+  joint right_main_door = revolute(airframe.right_main_door_hinge, main_door_right.hinge, same_way: true, follows: shassi_eshiklari, ratio: -0.95652, at: -88 deg)
+  // Hinge wires, pushed in from the side until they are flush
+  joint nose_wire_fit = fixed(airframe.nose_wire_seat, nose_wire.inner_end, same_way: true)
+  joint left_wire_fit = fixed(airframe.left_wire_seat, left_wire.inner_end, same_way: true)
+  joint right_wire_fit = fixed(airframe.right_wire_seat, right_wire.inner_end, same_way: true)
+
+
+  // Flying, hovering, resting with the fan door at its stop, and parked
+  pose yopiq = [door_open: 0 deg, shassi: 90 deg, shassi_eshiklari: 0 deg]
+  pose qalqish = [door_open: 68 deg, shassi: 0 deg, shassi_eshiklari: 92 deg]
+  pose tayanchda = [door_open: 100 deg, shassi: 0 deg, shassi_eshiklari: 92 deg]
+  pose yerda = [door_open: 0 deg, shassi: 0 deg, shassi_eshiklari: 92 deg]
 }

@@ -1,0 +1,16 @@
+partdown 3
+part "Old shassi eshigi" {
+  material "Tough resin" (density: 0.00115 g/mm3)
+  color "#62686c"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12", warning "Ingichka joylari SLS chopda moʻrt chiqishi mumkin"
+
+  // why: a hinge this small cannot be printed, so on a print the door is glued shut or open
+  door = import("nose_door_skin.stl")
+  // Stiffer lining on the inside
+  lining = import("nose_door_inner.stl")
+  color lining "#a9a48f"
+  rim_band = cut(import: "nose_door_band.stl")
+  color rim_band "#7d8386"
+  frame hinge = place(origin: [4.75 mm, -115 mm, -16.276 mm], z: [0, -0.999067, 0.043198], x: [-1, 0, 0])
+}

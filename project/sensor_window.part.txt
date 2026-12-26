@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Sensor oynasi (maket)" {
   // rough: a solid faceted block, with nothing inside
   material "Smoked clear resin" (density: 0.00118 g/mm3)

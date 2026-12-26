@@ -4,7 +4,7 @@ F-35B samolyotining taglikda turadigan 3D maketi. Uzunligi 325 mm, qanot yoyilma
 
 ![Maketning to'rt tomondan ko'rinishi](images/model.png)
 
-Maket qurolsiz va harbiy belgilarsiz. Dvigatel, ventilyator, soplo va sensorlar ishlamaydigan yaxlit shakllar. Harakatlanadigan yagona qismi ventilyator lyuki.
+Maket qurolsiz va harbiy belgilarsiz. Dvigatel, ventilyator, soplo va sensorlar ishlamaydigan yaxlit shakllar. Ventilyator lyuki, shassi va uning eshiklari harakatlanadi.
 
 ## Papkalar
 
@@ -71,7 +71,18 @@ pip install -r generator/requirements.txt
 python3 generator/export.py
 ```
 
-Buyruq `project/` ichidagi shakllarni qaytadan yozadi va lyuk korpusga tegmasligini tekshiradi.
+Buyruq `project/` ichidagi shakllarni qaytadan yozadi va lyuk korpusga tegmasligini tekshiradi. Boshqa papkaga yozish uchun `F35_OUT` o'zgaruvchisini bering. `generator/try_gear.py` Try it sahnalariga shassini qo'shadi.
+
+## Shassi
+
+| Sozlama | Vazifasi |
+|---|---|
+| `shassi` | Uchala oyoq: 0 tushirilgan, 90 yig'ilgan |
+| `shassi_eshiklari` | To'rtta eshik: 0 yopiq, 92 ochiq |
+
+Avval eshiklarni oching, keyin oyoqlarni yig'ing, oxirida eshiklarni yoping. Tartib buzilsa, qismlar bir-birining ichidan o'tib ketadi.
+
+Chop etishda har bir oyoq 1 mm zanglamas sim ustida buriladi: bitta 22 mm va ikkita 16 mm. Eshiklar yopiq yoki ochiq holatda yelimlanadi, ularning qalinligi taxminan 1 mm.
 
 Tezkor rasm olish uchun `viewer/` ichida `npm install` ni ishga tushiring, Playwright va Chromium ham kerak. Keyin `python3 generator/body.py` korpus rasmini `out/` ichiga saqlaydi.
 
@@ -80,5 +91,6 @@ Tezkor rasm olish uchun `viewer/` ichida `npm install` ni ishga tushiring, Playw
 - Asosiy konturlar suratlardan o'lchangan, ular orasidagi korpus kesimlari taxminiy.
 - Choklar naqshi soddalashtirilgan, haqiqiysining aynan nusxasi emas.
 - Lyukning 68° burchagi fotodan ko'z bilan chamalangan.
-- Stol maketida (`project/`) shassi yo'q, u faqat Blender faylida bor.
+- Shassi soddalashtirilgan: oyoqlar bitta o'qda buriladi, g'ildiraklar aylanmaydi. O'lchamlari fotolardan chamalangan.
+- Maketni taglikda saqlang: shassi g'ildiraklarda turishga sinalmagan va tushgan holatda qulflanmaydi.
 - Taglikning mustahkamligi va devorlarning chop etishga yaroqliligi sinalmagan.

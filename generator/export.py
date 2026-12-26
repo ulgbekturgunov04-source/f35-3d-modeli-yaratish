@@ -3,7 +3,7 @@ import trimesh,base64,os,sys,json
 from paths import PROJECT,OUT_DIR,HERE
 import shutil
 OUT=PROJECT
-if GEAR:       # same model with the longer gear-bay seams, kept out of ../project: only the Blender file uses it
+if GEAR:       # the skin before its gear bays are cut, kept out of ../project: only the Blender file uses it
     OUT=os.path.join(OUT_DIR,"project-gear"); shutil.rmtree(OUT,ignore_errors=True); shutil.copytree(PROJECT,OUT,ignore=shutil.ignore_patterns("*.mesh.txt"))
 DZ=-5.9
 def stl(name,s,tol=0.0):
@@ -36,6 +36,13 @@ g_,sc,pi_,he,vi=cockpit(); floor=(box(-9,9,-107,-80,4.02,5.2))^(skin(1.75)^plan(
 stl("cabin",g_); stl("screen",sc+box(-6,6,-106.6,-105.3,9,13)); stl("suit",pi_,.004); stl("helmet",he,.004); stl("visor",vi,.004)
 stl("skirt",nozzle().translate((0,113.9,2.0))); stl("fan",fan().translate((0,-57.6,11.5)))
 stl("gem",gem())
+if not GEAR:   # landing gear, its bays and doors
+    import desk
+    sh=lambda m:m.translate((0,0,DZ)); back=lambda m:m.translate((0,0,-DZ)); dk=desk.bays(sh(B0.simplify(.012)),sh(raw(-1.3).simplify(.05)))
+    stl("gear_bays",back((dk["cutter"]-dk["lining"]-dk["lugs"])+dk["channel"]))
+    for n,L in (("nose",dk["nose"]),("main",dk["main"])):
+        for k,v in L.parts.items(): stl(f"{n}_{k}",back(desk.ADD(v)))
+        q=dk[n+"_door"]; stl(f"{n}_door_skin",back(q["outer"])); stl(f"{n}_door_inner",back(q["inner"])); stl(f"{n}_door_band",back(q["band"]))
 exec(open(os.path.join(HERE,"files.py")).read())
 
 gap=min((B.min_gap(swing(d,a),3),a) for a in range(0,101,5)); hit=max(((B^swing(d,a)).volume(),a) for a in range(0,101,2))

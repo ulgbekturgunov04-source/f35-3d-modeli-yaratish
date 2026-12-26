@@ -1,0 +1,11 @@
+partdown 3
+part "Shassi simi" {
+  material "304 stainless"
+  color "#c4c8cb"
+  bought
+  param length: length = 16 mm in 10..30 mm "Uzunligi"
+  designation "Zanglamas sim, 1 mm x {length:mm}"
+  sketch wire_plan on xy(0.1 mm) { wire = circle(d: 1 mm) }
+  wire = extrude(wire_plan, length)
+  frame inner_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

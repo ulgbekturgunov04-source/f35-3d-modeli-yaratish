@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Kabina ichi (maket)" {
   // rough: plain shapes for the look only
   material "Tough resin" (density: 0.00115 g/mm3)

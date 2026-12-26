@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Koʻtarish ventilyatori (maket)" {
   // rough: a solid disc with raised ribs that hints at a fan and cannot turn
   material "Tough resin" (density: 0.00115 g/mm3)
