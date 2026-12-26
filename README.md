@@ -14,6 +14,7 @@ Maket qurolsiz va harbiy belgilarsiz. Dvigatel, ventilyator, soplo va sensorlar 
 | `blender/` | Tayyor Blender fayli, GLB nusxasi va ularni yaratadigan skript |
 | `generator/` | Modelni yaratadigan Python skriptlari |
 | `viewer/` | Modelni rasmga oladigan skript |
+| `kvark/` | Samolyotdan kvarkkacha kattalashtiradigan sahifa |
 | `images/` | Tayyor rasm |
 | `reference/` | Suratlar va o'lchamlar manbalari |
 | `archive/v1/` | Suratlarga moslanishidan oldingi birinchi versiya |
@@ -60,6 +61,16 @@ python blender/make_blend.py built.json blender
 ```
 
 Birinchi buyruq shassi bo'linmalarining choklari bor nusxani `out/project-gear/` ga yozadi, `built.json` o'sha papkadan eksport qilinadi.
+
+## Samolyotdan kvarkkacha
+
+`kvark/` ichidagi sahifa modelning haqiqiy o'lchamidan boshlab bitta nuqtaga uzluksiz yaqinlashadi: qoplama, uglerod tolalari, grafit qatlamlari, atom, yadro, proton va kvark. Ko'rish uchun:
+
+```bash
+python3 -m http.server 8000 --directory kvark
+```
+
+Keyin brauzerda `http://localhost:8000` ni oching. `kvark/make_mesh.py` sahifaning yengil modelini `blender/f35b.glb` dan yaratadi. Atomdan kichik bosqichlarda rang va shakllar shartli, o'lchamlar haqiqiy.
 
 ## Modelni qayta yaratish
 

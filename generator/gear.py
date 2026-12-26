@@ -120,7 +120,8 @@ def bays_and_doors(P, T, CN, F):
     B0 = plain(B)
     nb = (B0 ^ prism(nose_full, -40, -3.0)); mb = (B0 ^ prism(MAIN, -40, 12)) - B0.translate(tuple(SKIN_IN * 11.0)); js = {j.name: j for j in main_gear()}; at = lambda k, s: solids(js[k]).transform(pose(js[k], js, s, 0)[:3]); w = js["F35B_MainWheel"].pivot
     room = M.batch_boolean([rod(w - [3.2, 0, 0], w + [2.9, 0, 0], R_MAIN + .35, n=64).transform(pose(js["F35B_MainWheel"], js, s, 0)[:3]) for s in np.linspace(.86, 1, 8)], OP.Add)      # the wheel's own hollow, behind the skin
-    mb = mb + (room ^ B0.translate(tuple(SKIN_IN * 1.3))); cut += [nb, mb, mb.mirror((1, 0, 0))]; folded = M.batch_boolean([at(k, s) for k in js for s in (1, .97)], OP.Add)
+    mb = (mb + (room ^ B0.translate(tuple(SKIN_IN * 1.3)))) ^ B0.translate((0, 0, -1.6));      # stay 1.6 mm under the top skin
+    cut += [nb, mb, mb.mirror((1, 0, 0))]; folded = M.batch_boolean([at(k, s) for k in js for s in (1, .97)], OP.Add)
     # shallow ribs on the walls and roof of the bays, and a few pipes, kept clear of the folded gear
     js2 = {j.name: j for j in nose_gear()}; nfold = M.batch_boolean([solids(j).transform(pose(j, js2, s, 0)[:3]) for j in js2.values() for s in (1, .97, .94)], OP.Add); swept = M.batch_boolean([folded, room], OP.Add)
     ribs = M.batch_boolean([box(-60, 60, y - .22, y + .22, -40, 20) for y in np.arange(-116, -78, 4.6)], OP.Add); skin_n = B0.translate((0, 0, 1.9))

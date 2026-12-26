@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Samolyotdan kvarkkacha</title>
+<meta name="claude:search" content="Interactive 3D zoom, in Uzbek, that starts at a real-size F-35B aircraft model and goes down through its wing skin, carbon fibres, graphite sheets, one carbon atom, the nucleus and a proton to a single quark. People scroll, pinch, drag a slider or press play. Each stage has its own flat colour field and real sizes. Also known as a powers of ten or scale of the universe explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#191a1b);--ink:light-dark(#17191a,#f1efe9);--soft:light-dark(#5b5f60,#a9aba8);--line:light-dark(#17191a33,#f1efe933);--hot:light-dark(#c8371b,#ff7a52);--field:#78add8;--fink:#10181f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+main{height:100%;display:grid;grid-template-columns:minmax(300px,368px) minmax(0,1fr)}
+aside{display:flex;flex-direction:column;padding:22px 0 14px;overflow-y:auto}
+aside>*{padding-inline:26px}
+h1{font:600 18px/1.2 Saira,system-ui,sans-serif;margin:0 0 16px;color:var(--soft)}
+#name{font:600 46px/1 "Saira Condensed",Saira,system-ui,sans-serif;margin:0}
+#size{font:600 21px/1.25 Saira,system-ui,sans-serif;margin:8px 0 0;color:var(--hot)}
+#text{margin:12px 0 0;min-height:7.7em}
+#note{margin:10px 0 0;font-size:14px;color:var(--soft);min-height:3.1em}
+ol{list-style:none;margin:14px 0 0;padding:0!important;flex:none}
+ol button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:34px;padding:0 26px;border:0;background:none;color:var(--soft);font:500 15px/1.2 Saira,system-ui,sans-serif;text-align:start;cursor:pointer}
+ol button span+span{font-variant-numeric:tabular-nums;font-weight:400}
+ol button:hover{color:var(--ink)}
+ol button[aria-current=step]{background:var(--ink);color:var(--bg)}
+footer{margin-top:auto;padding-top:16px;font-size:13px;color:var(--soft)}
+footer a{color:inherit}
+section{position:relative;background:var(--field);color:var(--fink);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg text{font:500 14px Saira,system-ui,sans-serif;fill:var(--fink)}
+#tags b{position:absolute;left:0;top:0;padding:2px 8px;background:var(--fink);color:var(--field);font:500 14px/1.45 Saira,system-ui,sans-serif;white-space:nowrap;pointer-events:none;will-change:transform}
+#width{position:absolute;right:16px;top:14px;margin:0;padding:8px 12px 9px;background:var(--bg);color:var(--ink);text-align:end;font-size:14px;line-height:1.25;pointer-events:none}
+#width strong{display:block;font:600 34px/1.05 "Saira Condensed",Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+nav{position:absolute;inset:auto 16px 14px;display:flex;align-items:center;gap:10px;padding:8px;background:var(--bg);color:var(--ink)}
+nav button{height:44px;min-width:44px;border:0;background:none;color:inherit;font:600 16px/1 Saira,system-ui,sans-serif;cursor:pointer;flex:none}
+#play{background:var(--hot);color:light-dark(#fff,#1a0c07);padding:0 16px;min-width:148px}
+nav svg{position:static;width:20px;height:20px;display:block;margin:auto}
+input[type=range]{flex:1;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:28px;margin-top:-12px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:14px;height:28px;border:0;border-radius:0;background:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#wait{position:absolute;left:20px;top:18px;margin:0;font-weight:500}
+@media(max-width:760px){
+main{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+section{order:-1}
+aside{padding:12px 0 10px;max-height:46vh;max-height:46dvh}
+aside>*{padding-inline:16px}
+h1{display:none}#name{font-size:32px}#size{font-size:17px;margin-top:3px}#text{font-size:15px;line-height:1.42;margin-top:7px;min-height:8.5em}#note{font-size:13px;margin-top:6px;min-height:0}
+ol{display:flex;overflow-x:auto;margin-top:8px;order:-1;margin-bottom:10px}
+ol li{flex:none}ol button{width:auto;min-height:40px;padding:0 12px;white-space:nowrap}ol button span+span{display:none}
+footer{padding-top:8px}
+nav{inset:auto 10px 10px;gap:4px;padding:5px}#play{min-width:0;padding:0 12px}#width{right:10px;top:10px;padding:5px 9px 6px}#width strong{font-size:26px}
+}
+@media(min-width:761px) and (max-height:760px){aside{padding-top:16px}h1{margin-bottom:10px}#name{font-size:36px}#text{min-height:7.6em;margin-top:8px}ol{margin-top:8px}ol button{min-height:30px}#note{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+<h1>Samolyotdan kvarkkacha</h1>
+<p id="name">Samolyot</p>
+<p id="size">Uzunligi 15,6 m</p>
+<p id="text">Qanotdagi bitta nuqtani tanlab, faqat unga yaqinlashamiz.</p>
+<p id="note"></p>
+<ol id="steps"></ol>
+<footer>Rang va shakllar shartli, o'lchamlar haqiqiy. Manbalar: <a href="https://arxiv.org/abs/1604.01280">kvark radiusi chegarasi</a>, <a href="https://pdg.lbl.gov/">zarralar jadvali</a>, <a href="https://www.compositesworld.com/articles/skinning-the-f-35-fighter">F&#8209;35 qoplamasi</a>.</footer>
+</aside>
+<section id="stage">
+<canvas id="c" tabindex="0" aria-label="Uch o'lchamli ko'rinish. Kattalashtirish uchun yuqoriga va pastga strelkalarni bosing."></canvas>
+<svg id="frames" aria-hidden="true"></svg>
+<div id="tags" aria-hidden="true"></div>
+<p id="wait" role="status">Model yuklanmoqda…</p>
+<p id="width">Ko'rinish kengligi<strong id="w">21 m</strong><span id="mag">1 marta</span></p>
+<nav aria-label="Kattalashtirish">
+<button id="play" type="button">Kvarkkacha uch</button>
+<button id="out" type="button" aria-label="Uzoqlashtirish"><svg viewBox="0 0 20 20"><path d="M3 10h14" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<input id="zoom" type="range" min="0" max="1000" value="0" aria-label="Kattalashtirish darajasi">
+<button id="in" type="button" aria-label="Yaqinlashtirish"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</nav>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="zoom.js"></script>
+</body>
+</html>
