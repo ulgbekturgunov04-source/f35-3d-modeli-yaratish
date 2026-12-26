@@ -153,7 +153,22 @@
    "sensor_window": [],
    "nozzle": [],
    "lift_fan": [],
-   "hinge_pin": []
+   "hinge_pin": [],
+   "front_body": [],
+   "left_wing": [],
+   "right_wing": [],
+   "left_tail": [],
+   "right_tail": [],
+   "left_fin": [],
+   "right_fin": [],
+   "left_key": [],
+   "right_key": [],
+   "left_wing_wires": [],
+   "left_tail_wires": [],
+   "left_fin_wires": [],
+   "right_wing_wires": [],
+   "right_tail_wires": [],
+   "right_fin_wires": []
   },
   "flexible": [
    "nose_wire",

@@ -1,58 +1,66 @@
 partdown 3
-part "Samolyot korpusi" {
+part "Korpus orqa qismi" {
   // rough: cross-sections are estimated from photos between the measured outlines
-  material "PA12"
+  material "PLA"
   color "#62686c"
-  made by print(process: "SLS")
-  or made by print(process: "SLA"), material "Tough resin" (density: 0.00115 g/mm3)
+  made by print(walls: 3, infill: 15, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param key_gap: length = 0.2 mm in 0.1..0.4 mm "Birlashtirgich atrofidagi oraliq"
+  param pin_d: length = 1.3 mm in 1.1..1.6 mm "Sim teshigi"
 
-  // Smooth body, wings and tails in one skin
-  body = import("body.stl")
+  // Body from the wing roots back, with the wings and tails cut off
+  body = import("airframe_body.stl")
+  // Shallow vent grilles
+  vent_grilles = cut(import: "airframe_vents.stl")
+  color vent_grilles "#1f2225"
+  // Paler bands along the panel edges, 0.07 mm deep
+  edge_bands = cut(import: "airframe_bands.stl")
+  color edge_bands "#7d8386"
+  // Fine panel seams, 0.24 mm deep
+  panel_seams = cut(import: "airframe_seams.stl")
+  color panel_seams "#2b2f32"
+  // Bays for the landing gear, with ribbed walls, and lugs and channels for its hinge wires
+  gear_bays = cut(import: "airframe_gear_bays.stl")
+  color gear_bays "#8d8f86"
   // Slot for the stand, at the balance point
   sketch slot_plan on xy(-14.0 mm) { slot = rect(6.3 mm, 16.3 mm, center: [0, 17 mm], corner: 1 mm) }
   stand_slot = cut(slot_plan, depth: 30 mm)
-  // Blind intakes behind the swept lips
-  intakes = cut(import: "intake.stl")
-  color intakes "#2a2d30"
-  // Room for the cabin under the canopy
-  cabin_tub = cut(import: "tub.stl")
-  color cabin_tub "#33373a"
-  // Blind well for the fan disc
-  fan_well = cut(import: "well.stl")
-  color fan_well "#4a4f53"
-  // Formation strips on the wings, fins and intakes
-  glow_strips = cut(import: "strips.stl")
-  color glow_strips "#cdd4a4"
-  red_lamp = cut(import: "lamp_red.stl")
-  color red_lamp "#b8322a"
-  green_lamp = cut(import: "lamp_green.stl")
-  color green_lamp "#2f8f4c"
-  // Small dark windows, shallow and with nothing behind them
-  small_windows = cut(import: "windows.stl")
-  color small_windows "#22384f"
-  vent_grilles = cut(import: "vents.stl")
-  color vent_grilles "#1f2225"
-  // Paler bands along the panel edges, 0.07 mm deep
-  edge_bands = cut(import: "bands.stl")
-  color edge_bands "#7d8386"
-  // Fine panel seams, 0.24 mm deep
-  panel_seams = cut(import: "seams.stl")
-  color panel_seams "#2b2f32"
-  // Bays for the landing gear, with ribbed walls, and lugs and channels for its hinge wires
-  gear_bays = cut(import: "gear_bays.stl")
-  color gear_bays "#8d8f86"
+  frame joint_face = place(origin: [0, -1.2 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // Pockets for the two keys that line up the halves of the body
+  sketch key_plan on joint_face { pockets = rect(10 mm + 2 * key_gap, 8 mm + 2 * key_gap, center: [-16 mm, -5 mm]) + rect(10 mm + 2 * key_gap, 8 mm + 2 * key_gap, center: [16 mm, -5 mm]) }
+  key_pockets = cut(key_plan, depth: 13.3 mm)
+  frame left_wing_root = place(origin: [48.8 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_tail_root = place(origin: [38.6 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_fin_root = place(origin: [29.3 mm, 0, 6.35 mm], z: [0.371368, 0, 0.928486], x: [0, 1, 0])
+  frame right_wing_root = place(origin: [-48.8 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_tail_root = place(origin: [-38.6 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_fin_root = place(origin: [-29.3 mm, 0, 6.35 mm], z: [-0.371368, 0, 0.928486], x: [0, 1, 0])
+  frame left_tail_pin_face = place(origin: [38.6 mm, 0, -0.48 mm], z: [0.998491, 0, 0.054917], x: [0, 1, 0])
+  frame right_tail_pin_face = place(origin: [-38.6 mm, 0, -0.48 mm], z: [-0.998491, 0, 0.054917], x: [0, 1, 0])
+  // Holes for the wires that line up the wings and tails
+  left_wing_pins = hole(left_wing_root, at: [[25 mm, -0.42 mm], [58 mm, -0.62 mm], [78 mm, -0.74 mm]], d: pin_d, depth: 4.3 mm)
+  left_tail_pins = hole(left_tail_pin_face, at: [[120 mm, 0], [133 mm, 0]], d: pin_d, depth: 9.3 mm)
+  left_fin_pins = hole(left_fin_root, at: [[93 mm, 0], [108 mm, 0]], d: pin_d, depth: 9.3 mm)
+  right_wing_pins = hole(right_wing_root, at: [[25 mm, 0.42 mm], [58 mm, 0.62 mm], [78 mm, 0.74 mm]], d: pin_d, depth: 4.3 mm)
+  right_tail_pins = hole(right_tail_pin_face, at: [[120 mm, 0], [133 mm, 0]], d: pin_d, depth: 9.3 mm)
+  right_fin_pins = hole(right_fin_root, at: [[93 mm, 0], [108 mm, 0]], d: pin_d, depth: 9.3 mm)
 
+  // why: it stands on the cut face to print, tail up, so the long sides are upright walls
+  frame print_bed = place(origin: [0, -1.2 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame stand_top = place(origin: [0, 17 mm, -14.0 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame hinge = place(origin: [0, -42.0 mm, 17.3 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame nose_gear_hinge = place(origin: [0, -82 mm, -9.6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame left_key_seat = place(origin: [16 mm, -1.2 mm, -5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame right_key_seat = place(origin: [-16 mm, -1.2 mm, -5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame left_wing_seats = axis(left_wing_pins, at: left_wing_pins.floor)
+  frame left_tail_seats = axis(left_tail_pins, at: left_tail_pins.floor)
+  frame left_fin_seats = axis(left_fin_pins, at: left_fin_pins.floor)
+  frame right_wing_seats = axis(right_wing_pins, at: right_wing_pins.floor)
+  frame right_tail_seats = axis(right_tail_pins, at: right_tail_pins.floor)
+  frame right_fin_seats = axis(right_fin_pins, at: right_fin_pins.floor)
   frame left_gear_hinge = place(origin: [36.5 mm, 48 mm, -1.5 mm], z: [-0.767364, 0.567901, 0.297726], x: [0.594878, 0.803816, 0])
   frame right_gear_hinge = place(origin: [-36.5 mm, 48 mm, -1.5 mm], z: [0.767364, 0.567901, 0.297726], x: [-0.594878, 0.803816, 0])
-  frame left_nose_door_hinge = place(origin: [4.75 mm, -115 mm, -16.276 mm], z: [0, -0.999067, 0.043198], x: [-1, 0, 0])
-  frame right_nose_door_hinge = place(origin: [-4.75 mm, -115 mm, -16.276 mm], z: [0, -0.999067, 0.043198], x: [1, 0, 0])
   frame left_main_door_hinge = place(origin: [43.3 mm, 16 mm, -7.887 mm], z: [0, -0.999986, -0.00534], x: [-1, 0, 0])
   frame right_main_door_hinge = place(origin: [-43.3 mm, 16 mm, -7.887 mm], z: [0, -0.999986, -0.00534], x: [1, 0, 0])
-  frame nose_wire_seat = place(origin: [-6.6 mm, -82 mm, -9.6 mm], z: [1, 0, 0], x: [0, -1, 0])
   frame left_wire_seat = place(origin: [32.893 mm, 50.669 mm, -0.101 mm], z: [0.767364, -0.567901, -0.297726], x: [-0.594878, -0.803816, 0])
   frame right_wire_seat = place(origin: [-32.893 mm, 50.669 mm, -0.101 mm], z: [-0.767364, -0.567901, -0.297726], x: [0.594878, -0.803816, 0])
 }

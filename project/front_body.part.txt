@@ -1,0 +1,52 @@
+partdown 3
+part "Korpus old qismi" {
+  // rough: cross-sections are estimated from photos between the measured outlines
+  material "PLA"
+  color "#62686c"
+  made by print(walls: 3, infill: 15, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param key_gap: length = 0.2 mm in 0.1..0.4 mm "Birlashtirgich atrofidagi oraliq"
+
+  // Nose, cabin and intakes
+  body = import("front_body_body.stl")
+  // Blind intakes behind the swept lips
+  intakes = cut(import: "front_body_intake.stl")
+  color intakes "#2a2d30"
+  // Room for the cabin under the canopy
+  cabin_tub = cut(import: "front_body_tub.stl")
+  color cabin_tub "#33373a"
+  // Blind well for the fan disc
+  fan_well = cut(import: "front_body_well.stl")
+  color fan_well "#4a4f53"
+  // Formation strips
+  glow_strips = cut(import: "front_body_strips.stl")
+  color glow_strips "#cdd4a4"
+  // Small dark windows, shallow and with nothing behind them
+  small_windows = cut(import: "front_body_windows.stl")
+  color small_windows "#22384f"
+  // Shallow vent grilles
+  vent_grilles = cut(import: "front_body_vents.stl")
+  color vent_grilles "#1f2225"
+  // Paler bands along the panel edges, 0.07 mm deep
+  edge_bands = cut(import: "front_body_bands.stl")
+  color edge_bands "#7d8386"
+  // Fine panel seams, 0.24 mm deep
+  panel_seams = cut(import: "front_body_seams.stl")
+  color panel_seams "#2b2f32"
+  // Bays for the landing gear, with ribbed walls, and lugs and channels for its hinge wires
+  gear_bays = cut(import: "front_body_gear_bays.stl")
+  color gear_bays "#8d8f86"
+  frame joint_face = place(origin: [0, -1.2 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Pockets for the two keys that line up the halves of the body
+  sketch key_plan on joint_face { pockets = rect(10 mm + 2 * key_gap, 8 mm + 2 * key_gap, center: [-16 mm, 5 mm]) + rect(10 mm + 2 * key_gap, 8 mm + 2 * key_gap, center: [16 mm, 5 mm]) }
+  key_pockets = cut(key_plan, depth: 13.3 mm)
+
+  // why: it stands on the cut face to print, nose up, so the long sides are upright walls
+  frame print_bed = place(origin: [0, -1.2 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, -42.0 mm, 17.3 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame nose_gear_hinge = place(origin: [0, -82 mm, -9.6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame left_nose_door_hinge = place(origin: [4.75 mm, -115 mm, -16.276 mm], z: [0, -0.999067, 0.043198], x: [-1, 0, 0])
+  frame right_nose_door_hinge = place(origin: [-4.75 mm, -115 mm, -16.276 mm], z: [0, -0.999067, 0.043198], x: [1, 0, 0])
+  frame nose_wire_seat = place(origin: [-6.6 mm, -82 mm, -9.6 mm], z: [1, 0, 0], x: [0, -1, 0])
+}

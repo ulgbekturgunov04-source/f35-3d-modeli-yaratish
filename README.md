@@ -22,7 +22,7 @@ Maket qurolsiz va harbiy belgilarsiz. Dvigatel, ventilyator, soplo va sensorlar 
 `project/` ichidagi `.stl.txt` fayllar base64 ko'rinishidagi oddiy STL. Birini ochish uchun:
 
 ```bash
-base64 -d project/body.stl.txt > body.stl
+base64 -d project/airframe_body.stl.txt > orqa_yarmi.stl
 ```
 
 ## Blender
@@ -71,6 +71,19 @@ python3 -m http.server 8000 --directory kvark
 ```
 
 Keyin brauzerda `http://localhost:8000` ni oching. `kvark/make_mesh.py` sahifaning yengil modelini `blender/f35b.glb` dan yaratadi. Atomdan kichik bosqichlarda rang va shakllar shartli, o'lchamlar haqiqiy.
+
+## Chop etish
+
+![Bo'laklar](images/pieces.png)
+
+Korpus uy printeri uchun sakkiz bo'lakka ajratilgan: old va orqa yarmi, ikkita qanot, ikkita gorizontal dum va ikkita vertikal dum. Eng kattasi 98 × 42 × 164 mm. Hammasi 180 × 180 mm stolga sig'adi.
+
+- **Yig'ish:** korpus yarimlarini ikkita bosma kalit, qanot va dumlarni 14 mm uzunlikdagi 14 ta 1 mm sim to'g'rilaydi. Hammasi yelimlanadi.
+- **Tayanch:** faqat shassi bo'linmalarining ichida kerak. Qanot va dumlar tik turgani uchun ularga brim qo'shing.
+- **Yupqa joylar:** qanot va dumlarning orqa cheti oxirgi 2–5 mm da 0,8 mm dan yupqa. Sim teshiklari tor chiqsa, 1 mm parma bilan oching.
+- Taglik, shassi, eshiklar va mayda qismlar smola yoki SLS uchun belgilangan.
+
+Bo'laklar hali chop etib ko'rilmagan, yelimlangan joylarning mustahkamligi sinalmagan.
 
 ## Modelni qayta yaratish
 

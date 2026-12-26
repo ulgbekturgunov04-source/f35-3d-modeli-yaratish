@@ -1,0 +1,18 @@
+partdown 3
+part "Korpus birlashtirgichi" {
+  material "PLA"
+  color "#d8d5cd"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 10 mm in 8..12 mm "Eni"
+  param height: length = 8 mm in 6..10 mm "Balandligi"
+  param length: length = 26 mm in 20..26 mm "Uzunligi"
+
+  // Plain bar, half in each half of the body
+  sketch key_plan on xy(-length / 2) { key = rect(width, height) }
+  key = extrude(key_plan, length)
+  // Lead-in at both ends
+  ends = chamfer(edges(key.top, key.sides) + edges(key.bottom, key.sides), 1 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -height / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

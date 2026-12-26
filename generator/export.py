@@ -6,9 +6,14 @@ OUT=PROJECT
 if GEAR:       # the skin before its gear bays are cut, kept out of ../project: only the Blender file uses it
     OUT=os.path.join(OUT_DIR,"project-gear"); shutil.rmtree(OUT,ignore_errors=True); shutil.copytree(PROJECT,OUT,ignore=shutil.ignore_patterns("*.mesh.txt"))
 DZ=-5.9
+SKIN=("body","intake","tub","well","bands","seams","strips","lamp_red","lamp_green","windows","vents","gear_bays"); SH={}      # the airframe and its cuts
 def stl(name,s,tol=0.0):
     if tol: s=s.simplify(tol)
-    s=s.translate((0,0,DZ)); me=s.to_mesh(); t=trimesh.Trimesh(np.asarray(me.vert_properties[:,:3],np.float32),me.tri_verts,process=True)
+    s=s.translate((0,0,DZ))
+    if name in SKIN: SH[name]=s
+    return save(name,s)
+def save(name,s):                  # s is in the part files' own coordinates
+    me=s.to_mesh(); t=trimesh.Trimesh(np.asarray(me.vert_properties[:,:3],np.float32),me.tri_verts,process=True)
     ok=t.is_watertight and t.is_winding_consistent
     b=t.export(file_type="stl"); open(f"{OUT}/{name}.stl.txt","w").write(base64.b64encode(b).decode()); print(f"{name:10s} tri {len(t.faces):7d}  watertight {ok}  bodies {len(s.decompose())}  vol {s.volume():.1f}")
     return s
@@ -43,6 +48,9 @@ if not GEAR:   # landing gear, its bays and doors
     for n,L in (("nose",dk["nose"]),("main",dk["main"])):
         for k,v in L.parts.items(): stl(f"{n}_{k}",back(desk.ADD(v)))
         q=dk[n+"_door"]; stl(f"{n}_door_skin",back(q["outer"])); stl(f"{n}_door_inner",back(q["inner"])); stl(f"{n}_door_band",back(q["band"]))
+if not GEAR:   # the printable model's airframe comes in eight pieces
+    import split
+    NEED=split.pieces(SH,save); [os.remove(f"{OUT}/{n}.stl.txt") for n in SKIN]
 exec(open(os.path.join(HERE,"files.py")).read())
 
 gap=min((B.min_gap(swing(d,a),3),a) for a in range(0,101,5)); hit=max(((B^swing(d,a)).volume(),a) for a in range(0,101,2))

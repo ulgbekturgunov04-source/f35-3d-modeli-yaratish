@@ -1,0 +1,30 @@
+partdown 3
+part "Oʻng qanot" {
+  // rough: cross-sections are estimated from photos between the measured outlines
+  material "PLA"
+  color "#62686c"
+  made by print(walls: 3, infill: 15, layer: 0.16 mm, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  param pin_d: length = 1.3 mm in 1.1..1.6 mm "Sim teshigi"
+
+  // Wing outside the leading-edge flap's inner end
+  body = import("right_wing_body.stl")
+  // Formation strips
+  glow_strips = cut(import: "right_wing_strips.stl")
+  color glow_strips "#cdd4a4"
+  // Wing lamp
+  green_lamp = cut(import: "right_wing_lamp_green.stl")
+  color green_lamp "#2f8f4c"
+  // Paler bands along the panel edges, 0.07 mm deep
+  edge_bands = cut(import: "right_wing_bands.stl")
+  color edge_bands "#7d8386"
+  // Fine panel seams, 0.24 mm deep
+  panel_seams = cut(import: "right_wing_seams.stl")
+  color panel_seams "#2b2f32"
+  frame root = place(origin: [-48.8 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // Holes for the wires that line it up
+  pin_holes = hole(root, at: [[25 mm, -0.42 mm], [58 mm, -0.62 mm], [78 mm, -0.74 mm]], d: pin_d, depth: 10.3 mm)
+
+  // why: it stands on its root to print, so both sides come out smooth
+  frame print_bed = place(origin: [-48.8 mm, 50 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

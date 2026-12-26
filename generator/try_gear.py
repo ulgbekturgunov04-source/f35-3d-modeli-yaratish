@@ -1,4 +1,4 @@
-"""Adds the landing gear to the Try it scenes in ../project (or F35_OUT). Safe to run again."""
+"""Adds the landing gear and the glued pieces to the Try it scenes in ../project (or F35_OUT). Safe to run again."""
 import json,os
 from paths import PROJECT
 p=os.path.join(PROJECT,"try_it.tab.txt"); t=json.load(open(p))
@@ -6,6 +6,9 @@ p=os.path.join(PROJECT,"try_it.tab.txt"); t=json.load(open(p))
 t["joints"]["shassi"]={"friction":"1.5 N·mm","sound":"plain"}; t["joints"]["shassi_eshiklari"]={"friction":"1 N·mm","sound":"plain"}
 # the scene fills in hollow shapes, so it would push the gear out of its bays; the exact clash check covers these instead
 t["design"]["flexible"]=["nose_wire","left_wire","right_wire","nose_gear","main_gear_left","main_gear_right","nose_door_left","nose_door_right","main_door_left","main_door_right"]
+# the airframe's own boxes stand in for all eight glued pieces, so the others add nothing to touch
+from split import PINS
+t["design"]["standIns"].update({k:[] for k in ("front_body","left_wing","right_wing","left_tail","right_tail","left_fin","right_fin","left_key","right_key",*(f"{s}_{q}_wires" for s in ("left","right") for q in PINS))})
 far={"from":["-42 deg","9 deg"],"at":[0,"-8 mm","82 mm"],"span":"420 mm"}
 near={"from":["-52 deg","-5 deg"],"at":["airframe",0,"-30 mm","-16 mm"],"span":"250 mm"}
 move=lambda at,secs,joint,to,**k:{"t":at,"for":secs,"drive":joint,"to":to,**k}

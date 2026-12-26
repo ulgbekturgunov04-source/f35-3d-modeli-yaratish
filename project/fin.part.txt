@@ -1,0 +1,27 @@
+partdown 3
+part "Vertikal dum" {
+  // rough: cross-sections are estimated from photos between the measured outlines
+  material "PLA"
+  color "#62686c"
+  made by print(walls: 3, infill: 15, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param pin_d: length = 1.3 mm in 1.1..1.6 mm "Sim teshigi"
+
+  // Fin, cut just above the body. The right one is its mirror image
+  body = import("fin_body.stl")
+  // Formation strips
+  glow_strips = cut(import: "fin_strips.stl")
+  color glow_strips "#cdd4a4"
+  // Paler bands along the panel edges, 0.07 mm deep
+  edge_bands = cut(import: "fin_bands.stl")
+  color edge_bands "#7d8386"
+  // Fine panel seams, 0.24 mm deep
+  panel_seams = cut(import: "fin_seams.stl")
+  color panel_seams "#2b2f32"
+  frame root = place(origin: [29.3 mm, 0, 6.35 mm], z: [-0.371368, 0, -0.928486], x: [0, 1, 0])
+  // Holes for the wires that line it up
+  pin_holes = hole(root, at: [[93 mm, 0], [108 mm, 0]], d: pin_d, depth: 5.3 mm)
+
+  // why: it stands on its root to print, so both sides come out smooth
+  frame print_bed = place(origin: [29.3 mm, 104 mm, 6.35 mm], z: [-0.371368, 0, -0.928486], x: [0, 1, 0])
+}

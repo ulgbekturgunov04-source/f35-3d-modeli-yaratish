@@ -1,0 +1,22 @@
+partdown 3
+part "Gorizontal dum" {
+  // rough: cross-sections are estimated from photos between the measured outlines
+  material "PLA"
+  color "#62686c"
+  made by print(walls: 3, infill: 15, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param pin_d: length = 1.3 mm in 1.1..1.6 mm "Sim teshigi"
+
+  // Tailplane, cut just outside its seam. The right one is its mirror image
+  body = import("tailplane_body.stl")
+  // Paler bands along the panel edges, 0.07 mm deep
+  edge_bands = cut(import: "tailplane_bands.stl")
+  color edge_bands "#7d8386"
+  frame root = place(origin: [38.6 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame pin_face = place(origin: [38.6 mm, 0, -0.48 mm], z: [-0.998491, 0, -0.054917], x: [0, 1, 0])
+  // Holes for the wires that line it up, sloped like the tail
+  pin_holes = hole(pin_face, at: [[120 mm, 0], [133 mm, 0]], d: pin_d, depth: 5.3 mm)
+
+  // why: it stands on its root to print, so both sides come out smooth
+  frame print_bed = place(origin: [38.6 mm, 130 mm, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}
