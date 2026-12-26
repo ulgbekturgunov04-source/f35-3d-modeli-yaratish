@@ -175,8 +175,7 @@ assembly "F-35B stol maketi, 1:48" {{
   joint canopy_fit = fixed(airframe.origin, canopy.origin, same_way: true)
   joint cockpit_fit = fixed(airframe.origin, cockpit.origin, same_way: true)
   joint window_fit = fixed(airframe.origin, sensor_window.origin, same_way: true)
-  // why: the user moved the nozzle here by hand
-  joint nozzle_fit = fixed(airframe.origin, nozzle.origin, same_way: true, offset_a: place(origin: [3.900002 mm, -2 mm, -4.900002 mm], z: [1, 0, 0], x: [0, 0, -1]))
+  joint nozzle_fit = fixed(airframe.origin, nozzle.origin, same_way: true)
   joint fan_fit = fixed(airframe.origin, lift_fan.origin, same_way: true)
   // The lift-fan door tips up at the front
   // why: it shows 68 deg, as in the photos, and stops past upright, where its own weight holds it
