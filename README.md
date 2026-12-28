@@ -62,6 +62,22 @@ python blender/make_blend.py built.json blender
 
 Birinchi buyruq shassi bo'linmalarining choklari bor nusxani `out/project-gear/` ga yozadi, `built.json` o'sha papkadan eksport qilinadi.
 
+## Animatsiya
+
+`video/f35b-animatsiya.mp4`: 28 soniya, 1920×1080, 30 fps. Uchish, shassini tushirish, qo'nish va ventilyator lyukini ochish. Ovozi sintez qilingan. Qayta yaratish uchun Playwright, ffmpeg va `viewer/` ichida `npm install` kerak:
+
+```bash
+node video/render.cjs kadrlar
+```
+
+```bash
+python3 video/sound.py ovoz.wav
+```
+
+```bash
+ffmpeg -framerate 30 -i kadrlar/%05d.jpg -i ovoz.wav -af loudnorm=I=-15:TP=-1.5 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest video.mp4
+```
+
 ## Samolyotdan kvarkkacha
 
 `kvark/` ichidagi sahifa modelning haqiqiy o'lchamidan boshlab bitta nuqtaga uzluksiz yaqinlashadi: qoplama, uglerod tolalari, grafit qatlamlari, atom, yadro, proton va kvark. Ko'rish uchun:
