@@ -78,6 +78,10 @@ python3 video/sound.py ovoz.wav
 ffmpeg -framerate 30 -i kadrlar/%05d.jpg -i ovoz.wav -af loudnorm=I=-15:TP=-1.5 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest video.mp4
 ```
 
+## Vertikal video
+
+`short/f35b-short.mp4`: 45 soniya, 1080×1920, o'zbekcha diktor va subtitr. Ventilyatorning nega kerakligini tushuntiradi. Ssenariy va manbalar `short/reja.json` da, sahna `short/sahna.js` da. Dvigatel, val, mufta va soplo burilishi soddalashtirilgan illyustratsiya. Umumiy render dvigateli (`dvigatel.js`) repozitoriyga qo'yilmagan.
+
 ## Samolyotdan kvarkkacha
 
 `kvark/` ichidagi sahifa modelning haqiqiy o'lchamidan boshlab bitta nuqtaga uzluksiz yaqinlashadi: qoplama, uglerod tolalari, grafit qatlamlari, atom, yadro, proton va kvark. Ko'rish uchun:

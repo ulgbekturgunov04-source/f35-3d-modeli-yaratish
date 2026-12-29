@@ -17,3 +17,9 @@ reference/photos/
 
 # Blender backups
 *.blend1
+
+# Short: natijalar, ovoz fayllari va ko'nikmaning umumiy dvigateli
+short/chiqish/
+short/ovoz/
+short/dvigatel.js
+short/index.html

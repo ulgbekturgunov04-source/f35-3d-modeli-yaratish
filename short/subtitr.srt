@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:00,977
+Bu samolyot ichida
+
+2
+00:00:00,977 --> 00:00:01,929
+ulkan ventilyator
+
+3
+00:00:01,929 --> 00:00:02,800
+olib yuradi.
+
+4
+00:00:02,800 --> 00:00:04,039
+Lekin oddiy parvozda
+
+5
+00:00:04,039 --> 00:00:05,733
+undan foydalanmaydi.
+
+6
+00:00:05,733 --> 00:00:06,885
+Unda nega shuncha ogʻir
+
+7
+00:00:06,885 --> 00:00:08,403
+narsani koʻtarib yuribdi?
+
+8
+00:00:08,633 --> 00:00:09,869
+Ventilyator uchuvchining
+
+9
+00:00:09,869 --> 00:00:11,173
+orqasida yashiringan.
+
+10
+00:00:11,173 --> 00:00:12,496
+Uni dvigatel uzun val
+
+11
+00:00:12,496 --> 00:00:13,953
+orqali aylantiradi.
+
+12
+00:00:14,233 --> 00:00:15,209
+Qoʻnishdan oldin
+
+13
+00:00:15,209 --> 00:00:16,537
+tepadagi lyuk ochiladi
+
+14
+00:00:16,537 --> 00:00:18,367
+va mufta valni ulaydi.
+
+15
+00:00:18,367 --> 00:00:18,950
+Shu valdan
+
+16
+00:00:18,950 --> 00:00:20,212
+yigirma toʻqqiz ming ot
+
+17
+00:00:20,212 --> 00:00:21,847
+kuchigacha quvvat oʻtadi.
+
+18
+00:00:22,067 --> 00:00:23,077
+Ventilyator havoni
+
+19
+00:00:23,077 --> 00:00:24,138
+yuqoridan soʻrib,
+
+20
+00:00:24,138 --> 00:00:25,247
+pastga haydaydi.
+
+21
+00:00:25,247 --> 00:00:26,291
+Orqadagi soplo ham
+
+22
+00:00:26,291 --> 00:00:27,787
+yerga qarab buriladi.
+
+23
+00:00:31,067 --> 00:00:32,319
+Birgina ventilyatorning
+
+24
+00:00:32,319 --> 00:00:33,445
+oʻzi toʻqqiz tonnaga
+
+25
+00:00:33,445 --> 00:00:35,197
+yaqin yukni koʻtara oladi.
+
+26
+00:00:35,400 --> 00:00:36,236
+Shunda samolyot
+
+27
+00:00:36,236 --> 00:00:37,491
+havoda muallaq turib,
+
+28
+00:00:37,491 --> 00:00:38,480
+tik qoʻnadi.
+
+29
+00:00:39,067 --> 00:00:40,015
+Parvozda keraksiz
+
+30
+00:00:40,015 --> 00:00:41,163
+koʻringan ventilyator
+
+31
+00:00:41,163 --> 00:00:42,286
+samolyotni bir necha
+
+32
+00:00:42,286 --> 00:00:43,383
+daqiqaga vertolyotga
+
+33
+00:00:43,383 --> 00:00:44,357
+aylantiradi.

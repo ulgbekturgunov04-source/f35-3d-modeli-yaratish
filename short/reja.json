@@ -1,0 +1,166 @@
+{
+ "mavzu": "F-35B: uchganda ishlamaydigan ventilyator",
+ "fps": 30,
+ "tezlik": 17,
+ "urgu_rang": "#FFB020",
+ "sahnalar": [
+  {
+   "id": "ilgak",
+   "matn": "Bu samolyot ichida ulkan ventilyator olib yuradi. Lekin oddiy parvozda undan foydalanmaydi.",
+   "urgu": [
+    "ulkan ventilyator",
+    "foydalanmaydi"
+   ],
+   "keyin": 0.3,
+   "manba": "https://en.wikipedia.org/wiki/Rolls-Royce_LiftSystem"
+  },
+  {
+   "id": "savol",
+   "matn": "Unda nega shuncha ogʻir narsani koʻtarib yuribdi?",
+   "urgu": [
+    "nega"
+   ],
+   "keyin": 0.35
+  },
+  {
+   "id": "ochish",
+   "matn": "Ventilyator uchuvchining orqasida yashiringan. Uni dvigatel uzun val orqali aylantiradi.",
+   "urgu": [
+    "orqasida",
+    "uzun val"
+   ],
+   "keyin": 0.4,
+   "manba": "diametri 50 dyuym (1,27 m): Rolls-Royce LiftSystem"
+  },
+  {
+   "id": "lyuk",
+   "matn": "Qoʻnishdan oldin tepadagi lyuk ochiladi va mufta valni ulaydi.",
+   "urgu": [
+    "lyuk ochiladi",
+    "mufta"
+   ],
+   "keyin": 0.3,
+   "manba": "Lockheed Martin, 2008-05-29"
+  },
+  {
+   "id": "quvvat",
+   "matn": "Shu valdan yigirma toʻqqiz ming ot kuchigacha quvvat oʻtadi.",
+   "urgu": [
+    "yigirma toʻqqiz ming"
+   ],
+   "keyin": 0.35,
+   "manba": "Rolls-Royce LiftSystem maʼlumot varagʻi: 29 000 shp gacha"
+  },
+  {
+   "id": "havo",
+   "matn": "Ventilyator havoni yuqoridan soʻrib, pastga haydaydi. Orqadagi soplo ham yerga qarab buriladi.",
+   "urgu": [
+    "pastga haydaydi",
+    "soplo"
+   ],
+   "keyin": 0.2
+  },
+  {
+   "id": "namoyish",
+   "matn": "",
+   "davom": 3.2
+  },
+  {
+   "id": "kuch",
+   "matn": "Birgina ventilyatorning oʻzi toʻqqiz tonnaga yaqin yukni koʻtara oladi.",
+   "urgu": [
+    "toʻqqiz tonnaga"
+   ],
+   "keyin": 0.35,
+   "manba": "20 000 lbf dan ortiq (Rolls-Royce), 85 kN (Real Engineering)"
+  },
+  {
+   "id": "qonish",
+   "matn": "Shunda samolyot havoda muallaq turib, tik qoʻnadi.",
+   "urgu": [
+    "tik qoʻnadi"
+   ],
+   "keyin": 0.7
+  },
+  {
+   "id": "yakun",
+   "matn": "Parvozda keraksiz koʻringan ventilyator samolyotni bir necha daqiqaga vertolyotga aylantiradi.",
+   "urgu": [
+    "vertolyotga"
+   ],
+   "keyin": 0.9
+  }
+ ],
+ "effektlar": [
+  {
+   "tur": "vuv",
+   "sahna": "savol",
+   "ulush": 0
+  },
+  {
+   "tur": "skan",
+   "sahna": "ochish",
+   "ulush": 0
+  },
+  {
+   "tur": "tik",
+   "sahna": "ochish",
+   "soz": "uchuvchining"
+  },
+  {
+   "tur": "tik",
+   "sahna": "ochish",
+   "soz": "dvigatel"
+  },
+  {
+   "tur": "tik",
+   "sahna": "ochish",
+   "soz": "uzun"
+  },
+  {
+   "tur": "vuv",
+   "sahna": "lyuk",
+   "ulush": 0
+  },
+  {
+   "tur": "zarba",
+   "sahna": "lyuk",
+   "soz": "ulaydi"
+  },
+  {
+   "tur": "vuv",
+   "sahna": "havo",
+   "ulush": 0
+  },
+  {
+   "tur": "tik",
+   "sahna": "havo",
+   "soz": "soplo"
+  },
+  {
+   "tur": "zarba",
+   "sahna": "kuch",
+   "soz": "toʻqqiz"
+  },
+  {
+   "tur": "vuv",
+   "sahna": "qonish",
+   "ulush": 0
+  },
+  {
+   "tur": "zarba",
+   "sahna": "yakun",
+   "ulush": 0
+  },
+  {
+   "fayl": "ovoz/ventilyator.wav",
+   "sahna": "lyuk",
+   "ulush": 0,
+   "db": -17
+  }
+ ],
+ "fon": {
+  "tur": "shamol",
+  "db": -27
+ }
+}
